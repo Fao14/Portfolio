@@ -64,6 +64,9 @@ export type Project = {
   year?: string
   // Colour behind the project image on cards.
   tint: string
+  // Behance-style cover: a one-line hook and the project's own colour world.
+  hook: string
+  cover: { bg: string; text: string; accent: string }
   caseStudy: CaseStudy
 }
 
@@ -78,6 +81,8 @@ export const projects: Project[] = [
     image: '/images/mchezaji.jpg',
     status: 'Concept',
     tint: 'bg-sky-50',
+    hook: 'Talent is everywhere. Visibility is not.',
+    cover: { bg: 'bg-gradient-to-br from-sky-500 to-emerald-400', text: 'text-white', accent: 'text-sky-950' },
     caseStudy: {
       tagline:
         'Designing a grassroots sports platform where young athletes track their growth, and scouts and teams discover them.',
@@ -212,6 +217,8 @@ export const projects: Project[] = [
     status: 'In development',
     year: '2026',
     tint: 'bg-amber-50',
+    hook: 'From hive to checkout, paid the Kenyan way.',
+    cover: { bg: 'bg-gradient-to-br from-amber-300 to-amber-500', text: 'text-amber-950', accent: 'text-amber-900' },
     caseStudy: {
       tagline:
         'Designing an online store for a Kenyan beekeeping supplies business, from early Figma explorations to a checkout built around M-Pesa.',
@@ -327,6 +334,8 @@ export const projects: Project[] = [
     liveUrl: 'https://gma-website-fikn.vercel.app/',
     year: '2026',
     tint: 'bg-slate-100',
+    hook: 'Where sport means business.',
+    cover: { bg: 'bg-gradient-to-br from-[#0b1b3a] to-[#14284f]', text: 'text-[#f3d27a]', accent: 'text-[#f3d27a]' },
     caseStudy: {
       tagline:
         'Designing a premium, easy-to-navigate website for a Nairobi consultancy working where sport and business meet.',
@@ -440,6 +449,8 @@ export const projects: Project[] = [
     liveUrl: 'https://www.afritechsports.com/',
     year: '2025',
     tint: 'bg-zinc-900',
+    hook: 'Sports technology, explained for Africa.',
+    cover: { bg: 'bg-gradient-to-br from-zinc-950 to-zinc-800', text: 'text-lime-300', accent: 'text-lime-300' },
     caseStudy: {
       tagline:
         'Designing a bold company website that explains sports technology to athletes, coaches and governments across Africa, and turns interest into enquiries.',

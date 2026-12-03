@@ -8,7 +8,7 @@ export const site = {
   intro:
     "I'm a Nairobi-based designer and Business Information Technology student at Co-operative University of Kenya. I turn messy problems into clear, usable products, and I can build what I design.",
   // Big statement at the top of the home page. Words inside *stars* are highlighted.
-  headline: 'I design products that make *sense* to the people using them.',
+  headline: 'Designing products people *understand*.',
   location: 'Nairobi, Kenya',
   email: 'faithouma003@gmail.com',
   // Shown in the footer. Use the format you want visitors to see.
@@ -57,24 +57,20 @@ export const skills = [
   },
 ] as const
 
-// The design process shown on the home page.
+// The design process shown on the home page, phase by phase.
 export const processSteps = [
-  {
-    title: 'Understand',
-    text: 'What does the business need, and who are the people it serves? I start with the problem, not the screens.',
-  },
-  {
-    title: 'Structure',
-    text: 'User stories, flows and wireframes decide what goes where before any colour is chosen.',
-  },
-  {
-    title: 'Design',
-    text: 'High-fidelity screens and a consistent visual system in Figma, refined through feedback.',
-  },
-  {
-    title: 'Build & refine',
-    text: 'I take the design to a live, responsive product, and keep improving it after launch.',
-  },
+  { title: 'Discover', tags: ['User research', 'User stories', 'Market research'] },
+  { title: 'Define', tags: ['User flows', 'Sitemap', 'Content structure'] },
+  { title: 'Design', tags: ['Wireframes', 'High-fidelity UI', 'Design system'] },
+  { title: 'Deliver', tags: ['Prototyping', 'Building in React', 'Iteration'] },
+]
+
+// The info row under the home page headline.
+export const heroFacts = [
+  { label: 'Role', value: 'UI/UX Designer' },
+  { label: 'Focus', value: 'Product & web design' },
+  { label: 'Based in', value: 'Nairobi, Kenya' },
+  { label: 'Studying', value: 'BIT, Co-operative University of Kenya' },
 ]
 
 export const experience = [

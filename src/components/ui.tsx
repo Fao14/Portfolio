@@ -193,3 +193,19 @@ export function Lightbox({
     </div>
   )
 }
+
+// A simple CSS laptop mockup with a screenshot on its screen.
+export function Laptop({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+  return (
+    <div className={className}>
+      <div className="rounded-t-xl border-[6px] border-b-0 border-zinc-900 bg-zinc-900 shadow-2xl shadow-black/40 sm:rounded-t-2xl sm:border-[10px] sm:border-b-0">
+        <div className="aspect-[16/10] overflow-hidden rounded-t-md bg-white">
+          <img src={src} alt={alt} loading="lazy" className="size-full object-cover object-left-top" />
+        </div>
+      </div>
+      <div className="relative mx-[-7%] h-2.5 rounded-b-xl bg-gradient-to-b from-zinc-300 to-zinc-500 sm:h-3.5">
+        <span className="absolute top-0 left-1/2 h-1 w-1/6 -translate-x-1/2 rounded-b-md bg-zinc-400" />
+      </div>
+    </div>
+  )
+}
