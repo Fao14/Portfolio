@@ -1,4 +1,5 @@
 // All project content lives here. Case-study pages are generated from this data.
+// Every case study follows the same story: the problem, who it's for, the process, the solution.
 
 export type IconName =
   | 'building'
@@ -11,45 +12,41 @@ export type IconName =
   | 'activity'
   | 'clipboard'
   | 'landmark'
+  | 'search'
+
+export type Shot = { image: string; title: string; text: string }
 
 export type CaseStudy = {
-  eyebrow: string
-  title: string
-  subtitle: string
-  snapshot: { label: string; value: string }[]
-  brief: {
-    label: string
+  // One line that sums up the project, shown under the title.
+  tagline: string
+  facts: { label: string; value: string }[]
+  cover: string
+
+  problem: {
     heading: string
     text: string
-    points: string[]
-    image: string
-    imageCaptionLabel: string
-    imageCaption: string
+    // The specific challenges the design had to solve.
+    challenges: string[]
   }
-  build: {
-    label: string
-    heading: string
-    text: string
-    items: { title: string; text: string }[]
-  }
+
   users: {
-    label: string
     heading: string
-    cards: { icon: IconName; title: string; quote: string; seeking: string }[]
+    cards: { icon: IconName; title: string; need: string; seeking: string }[]
   }
-  making: {
-    label: string
+
+  // The design process, step by step. An image is optional.
+  process: { phase: string; title: string; text: string; image?: string; caption?: string }[]
+
+  solution: {
     heading: string
     text: string
-    items: { title: string; text: string }[]
-    image: string
+    shots: Shot[]
   }
-  final: {
-    label: string
-    heading: string
-    text: string
-    shots: { image: string; title: string; text: string }[]
+
+  // What the project delivered and what you took away from it.
+  outcome: {
     highlights: string[]
+    reflection: string
   }
 }
 
@@ -57,436 +54,509 @@ export type Project = {
   slug: string
   name: string
   client: string
+  // Short label, e.g. "Product design · Concept"
   category: string
-  summary: string
-  // One short line for the home page cards.
-  short: string
-  detail: string
-  stack: string[]
+  // One sentence about the problem, shown on project cards.
+  problemShort: string
   image: string
-  liveUrl: string
+  liveUrl?: string
   status?: string
-  year: string
-  caseStudy?: CaseStudy
+  year?: string
+  // Colour behind the project image on cards.
+  tint: string
+  caseStudy: CaseStudy
 }
 
 export const projects: Project[] = [
   {
-    slug: 'gma',
-    name: 'GMA Sports & Business',
-    client: 'GMA Global Sports & Business Advisory',
-    category: 'Multi-page website · React',
-    short: 'Multi-page website for a Nairobi sports and business consultancy.',
-    summary:
-      'Designed and developed a multi-page React website for a Nairobi sports and business consultancy, with two service divisions, eight services and a consultation-booking flow.',
-    detail:
-      'Built with React and Tailwind CSS: a responsive layout, a services dropdown split by division, a scrolling partner ribbon and section-by-section navigation.',
-    stack: ['React', 'Tailwind CSS', 'Figma'],
-    image: '/images/gma-hero.jpg',
-    liveUrl: 'https://gma-website-fikn.vercel.app/',
-    year: '2026',
+    slug: 'mchezaji',
+    name: 'Mchezaji',
+    client: 'Personal concept',
+    category: 'Product design · Web platform',
+    problemShort:
+      'Talented young athletes in grassroots sport rarely get seen. How might scouts and teams find them?',
+    image: '/images/mchezaji.jpg',
+    status: 'Concept',
+    tint: 'bg-sky-50',
     caseStudy: {
-      eyebrow: 'Development Case Study',
-      title: 'GMA Sports & Business: A Premium Consultancy Website',
-      subtitle:
-        'Designing and developing a high-end, responsive website for an international sports consultancy, balancing prestige with fast, practical performance.',
-      snapshot: [
-        { label: 'Role', value: 'UI/UX Designer & Developer' },
-        { label: 'Stack', value: 'React, Tailwind CSS' },
-        { label: 'Timeline', value: 'August 2026' },
-        { label: 'Status', value: 'Live' },
+      tagline:
+        'Designing a grassroots sports platform where young athletes track their growth, and scouts and teams discover them.',
+      facts: [
+        { label: 'Role', value: 'Product & UI/UX Designer' },
+        { label: 'Type', value: 'Personal concept' },
+        { label: 'Tools', value: 'Figma' },
+        { label: 'Deliverable', value: '10-section platform design' },
       ],
-      brief: {
-        label: 'Section 1: The Brief',
-        heading: 'Modernizing a Professional Hub',
-        text: 'GMA needed a website that feels as credible as a top advisory practice, loads quickly and works well on every screen.',
-        points: [
-          'One responsive codebase for desktop, tablet and mobile',
-          'Clear structure for two divisions and eight services',
-          'Serif headlines and gold accents on deep navy to signal prestige',
-        ],
-        image: '/images/gma-hero.jpg',
-        imageCaptionLabel: 'Homepage',
-        imageCaption: 'The Convergence of Business & Sport',
-      },
-      build: {
-        label: 'Section 2: The Build',
-        heading: 'From Figma to Production',
-        text: 'I designed the site in Figma and built it in React with Tailwind CSS, so the code follows the design closely.',
-        items: [
-          {
-            title: 'Responsive layouts',
-            text: 'Tailwind utility classes keep spacing, type and grids consistent from mobile to wide desktop.',
-          },
-          {
-            title: 'Navigation',
-            text: 'A sticky header with a Services dropdown grouped into Consultancy and Legal divisions.',
-          },
-          {
-            title: 'Interactive sections',
-            text: 'A continuously scrolling ribbon of organisations, plus leadership, partners and insights sections.',
-          },
-          {
-            title: 'Performance',
-            text: 'Optimised images and lightweight components so pages load quickly on mobile networks.',
-          },
+      cover: '/images/mchezaji-design-01-hero.jpg',
+      problem: {
+        heading: 'Talent is everywhere. Visibility is not.',
+        text: "Young athletes in local schools and community leagues often have nowhere to show what they can do. Scouts and team managers rely on word of mouth and live matches, so a lot of talent is missed. Mchezaji (Swahili for 'player') is my answer: one place where an athlete's progress is recorded and can be found.",
+        challenges: [
+          'Serve four very different users (athletes, scouts, teams and fans) without the product feeling crowded',
+          'Make performance data simple enough for a teenager to read at a glance',
+          'Give athletes a reason to keep coming back, so their profiles stay up to date for scouts',
         ],
       },
       users: {
-        label: 'Section 3: The Users',
-        heading: 'Who the Site Serves',
-        cards: [
-          {
-            icon: 'building',
-            title: 'Corporate Clients',
-            quote: "Want to check the consultancy's track record before partnering.",
-            seeking: 'Credibility & Authority',
-          },
-          {
-            icon: 'flag',
-            title: 'Professional Athletes',
-            quote: 'Need advice to protect their careers and grow their commercial value.',
-            seeking: 'Data & Protection',
-          },
-          {
-            icon: 'handshake',
-            title: 'Strategic Partners',
-            quote: 'Look for clear structure and easy collaboration.',
-            seeking: 'Structure & Efficiency',
-          },
-        ],
-      },
-      making: {
-        label: 'Section 4: Design to Code',
-        heading: 'From Information Hierarchy to UI',
-        text: 'I restructured complex consultancy information into digestible blocks, with two divisions, eight disciplines and six reasons to choose GMA, and turned each block into a reusable section on a 12-column grid.',
-        items: [
-          {
-            title: 'Content Structuring',
-            text: "Putting 'Who We Are' and 'What We Do' first to build trust immediately.",
-          },
-          {
-            title: 'Visual Language',
-            text: 'A consistent icon set in gold on navy cards, repeated across service and feature sections.',
-          },
-        ],
-        image: '/images/gma-who-we-are.jpg',
-      },
-      final: {
-        label: 'Section 5: The Final Product',
-        heading: 'The Finished Site',
-        text: 'A responsive, multi-page site that presents two divisions and eight services clearly, with consultation booking throughout.',
-        shots: [
-          {
-            image: '/images/gma-services.jpg',
-            title: 'Eight Disciplines, Two Divisions',
-            text: 'Service cards built as one repeatable component in a responsive grid.',
-          },
-          {
-            image: '/images/gma-why.jpg',
-            title: 'Why Choose GMA',
-            text: 'Six differentiators laid out in a three-column grid that stacks on mobile.',
-          },
-        ],
-        highlights: [
-          'Services dropdown split by Consultancy and Legal division',
-          'Continuously scrolling ribbon of organisations',
-          'Leadership profiles, partners and insights sections',
-          'Consultation call to action repeated through the page',
-        ],
-      },
-    },
-  },
-  {
-    slug: 'afritech',
-    name: 'Afritech Sports',
-    client: 'Afritech Sports Technology & Innovation Group',
-    category: 'Company website · React',
-    short: 'Company website for a pan-African sports technology firm.',
-    summary:
-      'Designed and built the company website for a pan-African sports technology firm: device showcase, six-country footprint and a lead-capture enquiry form.',
-    detail:
-      'Built with React and Tailwind CSS: device product cards, a six-country footprint section, insights articles and an enquiry form for booking strategy calls.',
-    stack: ['React', 'Tailwind CSS', 'Figma'],
-    image: '/images/afritech-hero.jpg',
-    liveUrl: 'https://www.afritechsports.com/',
-    year: '2025',
-    caseStudy: {
-      eyebrow: 'Development Case Study',
-      title: 'Afritech Sports: A Company Website for Sports Technology',
-      subtitle:
-        'Developing a bold, responsive company website that explains sports technology to athletes, coaches and governments across Africa.',
-      snapshot: [
-        { label: 'Role', value: 'UI/UX Designer & Developer' },
-        { label: 'Stack', value: 'React, Tailwind CSS' },
-        { label: 'Launched', value: 'November 2025' },
-        { label: 'Status', value: 'Live' },
-      ],
-      brief: {
-        label: 'Section 1: The Brief',
-        heading: 'Simplifying Complex Tech',
-        text: 'Afritech sells sports performance devices and advisory services. The site had to explain these clearly to non-technical visitors and turn interest into enquiries.',
-        points: [
-          'Benefit-led device cards with links to each official product site',
-          'Key benefits shown up front, before visitors scroll',
-          'One clear path to action: book a strategy call',
-        ],
-        image: '/images/afritech-hero.jpg',
-        imageCaptionLabel: 'Homepage',
-        imageCaption: 'Performance, Data & African Sport',
-      },
-      build: {
-        label: 'Section 2: The Build',
-        heading: 'Built to Convert',
-        text: 'I designed the layout in Figma and developed it in React with Tailwind CSS, with a dark theme, neon accents and a display typeface for the sporty identity.',
-        items: [
-          {
-            title: 'Enquiry form',
-            text: 'Country, device and service fields, so every enquiry arrives with what the team needs.',
-          },
-          {
-            title: 'Reusable cards',
-            text: 'Pillar, device and service cards built from the same patterns so new items are easy to add.',
-          },
-          {
-            title: 'African footprint',
-            text: 'A section for the six countries where Afritech works, with a detail panel for each.',
-          },
-          {
-            title: 'In-page navigation',
-            text: 'Anchor links from the header to About, Solutions, Devices and Contact, plus external product and social links.',
-          },
-        ],
-      },
-      users: {
-        label: 'Section 3: The Users',
-        heading: 'Who the Site Speaks To',
+        heading: 'Four users, four jobs to be done',
         cards: [
           {
             icon: 'activity',
-            title: 'Performance Athletes',
-            quote: 'Want to see how a device will improve their training and results, without special setup.',
-            seeking: 'Results & Simplicity',
+            title: 'Young Athletes',
+            need: 'Want to show their skills, see themselves improve and get noticed.',
+            seeking: 'Progress & Visibility',
+          },
+          {
+            icon: 'search',
+            title: 'Scouts',
+            need: 'Need to filter many players quickly and compare the promising ones.',
+            seeking: 'Discovery & Comparison',
           },
           {
             icon: 'clipboard',
-            title: 'Team Coaches',
-            quote: 'Need to compare tools quickly and see how they help manage player load and reduce injuries.',
-            seeking: 'Clarity & Comparison',
+            title: 'Team Managers',
+            need: 'Want to track their squad, plan training and spot who is improving.',
+            seeking: 'Organisation & Insight',
           },
           {
-            icon: 'landmark',
-            title: 'Federations & Ministries',
-            quote: 'Look for a credible partner for digital transformation, data systems and policy.',
-            seeking: 'Trust & Expertise',
+            icon: 'users',
+            title: 'Fans',
+            need: 'Want to follow local players and teams and feel part of the community.',
+            seeking: 'Connection & Highlights',
           },
         ],
       },
-      making: {
-        label: 'Section 4: Design to Code',
-        heading: 'From Product to Story',
-        text: 'Instead of a catalogue, the page tells a story: who Afritech is, what it sells, where it works and why to choose it, ending in an enquiry form that captures what each lead needs.',
-        items: [
-          {
-            title: 'Strategic Wireframing',
-            text: 'Mapping the flow from three pillars to devices, footprint, services and contact.',
-          },
-          {
-            title: 'Structured Presentation',
-            text: 'Equal-weight device cards with three key benefits each and a link to the official site.',
-          },
-        ],
-        image: '/images/afritech-solutions.jpg',
-      },
-      final: {
-        label: 'Section 5: The Final Product',
-        heading: 'A Platform Built for Action',
-        text: 'A bold, sporty identity with a clear structure that leads visitors from the offer to getting in touch.',
+      process: [
+        {
+          phase: '01',
+          title: 'Defining the users',
+          text: 'I started by listing everyone involved in grassroots sport and what each person needs to get done. That gave me four groups, and each one became a clear path through the product with its own call to action: Start Training, Find Players, Build Team and Start Watching.',
+          image: '/images/mchezaji-design-04-built-for-everyone.jpg',
+          caption: '"Built for Everyone": one card per user group, each with its key features and a single action.',
+        },
+        {
+          phase: '02',
+          title: 'Designing for motivation',
+          text: "A profile only helps scouts if athletes keep it current. I borrowed from games: XP points for uploading videos and completing lessons, levels, badges and a leaderboard. The athlete's progress bar also shows their scout visibility, so effort is linked to being discovered.",
+          image: '/images/mchezaji-design-03-level-up.jpg',
+          caption: 'Level, XP progress and scout visibility on one card, with clear ways to earn more points.',
+        },
+        {
+          phase: '03',
+          title: 'Making data readable',
+          text: 'Young athletes are not analysts, so I kept the analytics visual: progress bars against targets, a weekly training and match chart, short AI insights in plain language, and achievements that celebrate milestones.',
+          image: '/images/mchezaji-design-05-analytics.jpg',
+          caption: 'Season stats as progress bars, a weekly activity chart and one plain-language insight.',
+        },
+        {
+          phase: '04',
+          title: 'Designing the scout workflow',
+          text: "For scouts, speed matters most. I designed filters by sport, age and location, and player cards that show the key stats, recent highlights and the scout's own notes, with actions to contact, save or compare without leaving the list.",
+          image: '/images/mchezaji-design-07-scouting.jpg',
+          caption: 'Filters on the left, scout stats on the right, and player cards built for quick decisions.',
+        },
+        {
+          phase: '05',
+          title: 'A consistent visual system',
+          text: 'A bright, sporty palette of sky blue, green and orange, with a different accent colour for each section to help users know where they are. Cards, stat blocks and buttons are repeated across every section, so the whole platform feels like one product.',
+        },
+      ],
+      solution: {
+        heading: 'One platform, four connected experiences',
+        text: 'The final design connects the four groups: athletes build a profile through training and videos, scouts find them through search and recommendations, teams manage them, and fans follow them.',
         shots: [
           {
-            image: '/images/afritech-devices.jpg',
-            title: 'Devices We Sell',
-            text: 'Product cards with key benefits and links to each official product site.',
+            image: '/images/mchezaji-design-01-hero.jpg',
+            title: 'Landing page',
+            text: 'A clear promise and one main action, with community numbers to build trust.',
           },
           {
-            image: '/images/afritech-contact.jpg',
-            title: 'Lead Capture',
-            text: 'A closing call to action and an enquiry form that asks for country, devices and service needed.',
+            image: '/images/mchezaji-design-08-team.jpg',
+            title: 'Team management',
+            text: 'Squad cards with goals, attendance and a performance trend, plus team stats.',
+          },
+          {
+            image: '/images/mchezaji-design-06-learn.jpg',
+            title: 'Learning modules',
+            text: 'Lessons that help athletes improve and also earn them XP.',
+          },
+          {
+            image: '/images/mchezaji-design-09-community.jpg',
+            title: 'Community',
+            text: 'Highlights and engagement for fans following local players and teams.',
           },
         ],
+      },
+      outcome: {
         highlights: [
-          'Device showcase with links to official product sites',
-          'Six-country footprint section',
-          'Enquiry form for booking strategy calls',
-          'Insights articles section',
+          'Four user journeys designed into one consistent platform',
+          'Gamified progress that links athlete effort to scout visibility',
+          'A scouting dashboard designed for filtering and comparing players quickly',
+          'A reusable card and stat-block system shared across all sections',
         ],
+        reflection:
+          "The hardest part was keeping four audiences in one product without it feeling crowded. Giving each group its own path, and reusing the same components everywhere, kept it clear. Next, I'd test the athlete and scout flows with real players and coaches.",
       },
     },
   },
+
   {
     slug: 'pedni-honey',
     name: 'Pedni Honey',
     client: 'Pedni Honey',
-    category: 'Full-stack e-commerce',
-    short: 'Full-stack store with M-Pesa checkout for a beekeeping business.',
-    summary:
-      'Full-stack e-commerce platform for a beekeeping supplies business: React front end, FastAPI and PostgreSQL back end, and M-Pesa checkout.',
-    detail:
-      'React and Tailwind CSS front end talking to a REST API I built with FastAPI (Python), backed by a PostgreSQL database, with M-Pesa payments at checkout.',
-    stack: ['React', 'Tailwind CSS', 'FastAPI', 'Python', 'PostgreSQL', 'REST API', 'M-Pesa'],
+    category: 'E-commerce · Design & build',
+    problemShort:
+      'A Kenyan beekeeping business sold offline. Customers needed one place to browse, pay with M-Pesa and book training.',
     image: '/images/pedni-hero.jpg',
     liveUrl: 'https://pedni-honey.vercel.app/',
     status: 'In development',
     year: '2026',
+    tint: 'bg-amber-50',
     caseStudy: {
-      eyebrow: 'Full-Stack Case Study',
-      title: 'Pedni Honey: From Hive to Checkout',
-      subtitle:
-        'Designing and building a full-stack e-commerce platform for a Kenyan beekeeping supplies business, from the first Figma screens to M-Pesa checkout.',
-      snapshot: [
+      tagline:
+        'Designing an online store for a Kenyan beekeeping supplies business, from early Figma explorations to a checkout built around M-Pesa.',
+      facts: [
         { label: 'Role', value: 'UI/UX Designer & Developer' },
-        { label: 'Stack', value: 'React, FastAPI, PostgreSQL' },
-        { label: 'Payments', value: 'M-Pesa (STK Push)' },
+        { label: 'Client', value: 'Pedni Honey' },
+        { label: 'Tools', value: 'Figma, React, FastAPI' },
         { label: 'Status', value: 'In development' },
       ],
-      brief: {
-        label: 'Section 1: The Brief',
-        heading: 'Taking a Beekeeping Business Online',
-        text: 'Pedni Honey supplies beekeeping equipment, honey and training across Kenya. The goal was one platform where customers can browse equipment, pay with M-Pesa and request training or bulk orders.',
-        points: [
-          'A product catalogue with categories, search and stock levels',
-          'Checkout built around M-Pesa, the way Kenyan customers pay',
-          'Request forms for training, bulk orders and consultations',
-        ],
-        image: '/images/pedni-hero.jpg',
-        imageCaptionLabel: 'Homepage',
-        imageCaption: "Nature's Golden Gift",
-      },
-      build: {
-        label: 'Section 2: The Build',
-        heading: 'A Full-Stack Platform',
-        text: 'I designed the store in Figma, built the front end in React with Tailwind CSS, and connected it to a REST API written in FastAPI (Python) with a PostgreSQL database.',
-        items: [
-          {
-            title: 'REST API',
-            text: 'Versioned endpoints for products, orders, reviews, newsletters and authentication, documented with OpenAPI.',
-          },
-          {
-            title: 'M-Pesa checkout',
-            text: "Checkout sends an STK Push prompt to the customer's phone, and a payment callback confirms the order and stores the M-Pesa receipt.",
-          },
-          {
-            title: 'Product catalogue',
-            text: 'Categories, search and stock status on every product, loaded from the API.',
-          },
-          {
-            title: 'Customer accounts',
-            text: 'Registration, login, OTP-based password reset, order history and order tracking.',
-          },
+      cover: '/images/pedni-hero.jpg',
+      problem: {
+        heading: 'A growing business with no way to sell online',
+        text: 'Pedni Honey supplies beekeeping equipment, honey and training across Kenya. Customers had no single place to see what was available, pay, or ask for training and bulk orders. The business needed a store that feels trustworthy and works the way Kenyan customers already pay.',
+        challenges: [
+          'Three different kinds of customer, each with a different reason to visit',
+          'Products and services (training, consultations, bulk orders) that need different flows',
+          'Checkout had to work with M-Pesa, not card payments',
         ],
       },
       users: {
-        label: 'Section 3: The Users',
-        heading: 'Who the Store Serves',
+        heading: 'Who the store serves',
         cards: [
           {
             icon: 'users',
             title: 'Home Buyers',
-            quote: 'Want pure, local honey and a quick way to pay with M-Pesa.',
+            need: 'Want pure, local honey and a quick way to pay with M-Pesa.',
             seeking: 'Trust & Easy Payment',
           },
           {
             icon: 'clipboard',
             title: 'Beekeepers',
-            quote: 'Need reliable equipment and training to start or grow an apiary.',
+            need: 'Need reliable equipment and training to start or grow an apiary.',
             seeking: 'Equipment & Guidance',
           },
           {
             icon: 'building',
             title: 'Bulk Buyers',
-            quote: 'Want to request quotes and order in bulk for a business or institution.',
+            need: 'Want to request quotes and order in volume for a business or institution.',
             seeking: 'Quotes & Volume',
           },
         ],
       },
-      making: {
-        label: 'Section 4: Design to Code',
-        heading: 'From Figma to a Working Store',
-        text: 'I designed every page in Figma first, then built it as reusable React components: a warm cream-and-gold look, clear sections for products and services, and simple paths to the cart, checkout and training requests.',
-        items: [
-          {
-            title: 'Product cards',
-            text: 'One reusable card component for every product, with category, price, stock status and add to cart.',
-          },
-          {
-            title: 'Live updates',
-            text: 'Shop pages refresh automatically when products are updated, so prices and stock stay current.',
-          },
-        ],
-        image: '/images/pedni-why.jpg',
-      },
-      final: {
-        label: 'Section 5: The Final Product',
-        heading: 'A Store Built for Kenyan Customers',
-        text: 'The platform brings shopping and payment together: customers browse equipment, add to cart and pay with M-Pesa in a few steps.',
+      process: [
+        {
+          phase: '01',
+          title: 'Early explorations',
+          text: 'My first Figma version focused on the honey itself: about, products, values and contact. It showed the brand well but treated equipment, training and bulk orders as an afterthought.',
+          image: '/images/pedni-figma-full.jpg',
+          caption: 'The first Figma exploration, a single page built around the honey brand.',
+        },
+        {
+          phase: '02',
+          title: 'Restructuring around customers',
+          text: "Looking at the three customer groups changed the structure. I split the site into a Shop for products and a Services area with its own request flow for training, bulk orders and consultations, so every visitor has a clear next step.",
+          image: '/images/pedni-services.jpg',
+          caption: 'Services became their own section, each with a request flow.',
+        },
+        {
+          phase: '03',
+          title: 'Designing the shopping experience',
+          text: 'The shop uses one product card everywhere, with category, price, stock status and add to cart. Category filters and search help beekeepers find equipment quickly in a growing catalogue.',
+          image: '/images/pedni-shop.jpg',
+          caption: 'Category filters, search and stock status on every card.',
+        },
+        {
+          phase: '04',
+          title: 'Checkout built around M-Pesa',
+          text: "Instead of a card form, checkout sends an M-Pesa prompt to the customer's phone and confirms the order when payment comes through. Fewer steps, and it matches how customers already pay.",
+        },
+        {
+          phase: '05',
+          title: 'Visual identity and build',
+          text: 'A warm cream-and-gold palette that feels natural and premium. I then built the design myself in React, connected to an API and database, so the finished store stays true to the Figma file.',
+        },
+      ],
+      solution: {
+        heading: 'A store built for Kenyan customers',
+        text: 'Shopping, services and payment now live in one place: customers browse equipment, add to cart and pay with M-Pesa in a few steps, or send a request for training and bulk orders.',
         shots: [
           {
-            image: '/images/pedni-services.jpg',
-            title: 'Services',
-            text: 'Training, bulk orders and consultations, each with its own request flow.',
+            image: '/images/pedni-hero.jpg',
+            title: 'Homepage',
+            text: 'A warm, natural first impression with clear routes to shop and services.',
           },
           {
-            image: '/images/pedni-shop.jpg',
-            title: 'Shop',
-            text: 'Category filters and search across beekeeping equipment, with stock shown on every card.',
+            image: '/images/pedni-why.jpg',
+            title: 'Why Pedni',
+            text: 'Reasons to trust the brand, shown before customers are asked to buy.',
           },
         ],
+      },
+      outcome: {
         highlights: [
-          'M-Pesa STK Push checkout with payment confirmation',
+          'Separate, clear paths for products and services',
+          'M-Pesa checkout with payment confirmation',
           'Product search and category filters',
           'Customer accounts with order tracking',
-          'Customer product reviews',
         ],
+        reflection:
+          'Comparing my first exploration with the final design taught me to start from who the customers are, not from the brand alone. Designing and building it myself also meant every design decision had to work in real code.',
+      },
+    },
+  },
+
+  {
+    slug: 'gma',
+    name: 'GMA Sports & Business',
+    client: 'GMA Global Sports & Business Advisory',
+    category: 'Website · Design & build',
+    problemShort:
+      'A sports and business consultancy with two divisions and eight services needed a site as credible as its advice.',
+    image: '/images/gma-hero.jpg',
+    liveUrl: 'https://gma-website-fikn.vercel.app/',
+    year: '2026',
+    tint: 'bg-slate-100',
+    caseStudy: {
+      tagline:
+        'Designing a premium, easy-to-navigate website for a Nairobi consultancy working where sport and business meet.',
+      facts: [
+        { label: 'Role', value: 'UI/UX Designer & Developer' },
+        { label: 'Client', value: 'GMA Global Sports & Business Advisory' },
+        { label: 'Tools', value: 'Figma, React, Tailwind CSS' },
+        { label: 'Status', value: 'Live · August 2026' },
+      ],
+      cover: '/images/gma-hero.jpg',
+      problem: {
+        heading: 'A lot to say, and a need to look credible saying it',
+        text: 'GMA offers eight services across two divisions, Consultancy and Legal. Visitors, from corporate clients to professional athletes, need to understand quickly what GMA does and trust it enough to book a consultation.',
+        challenges: [
+          'Explain two divisions and eight services without overwhelming visitors',
+          'Look as premium as a top advisory firm',
+          'Lead every kind of visitor towards booking a consultation',
+        ],
+      },
+      users: {
+        heading: 'Who the site serves',
+        cards: [
+          {
+            icon: 'building',
+            title: 'Corporate Clients',
+            need: "Want to check the consultancy's track record before partnering.",
+            seeking: 'Credibility & Authority',
+          },
+          {
+            icon: 'flag',
+            title: 'Professional Athletes',
+            need: 'Need advice to protect their careers and grow their commercial value.',
+            seeking: 'Guidance & Protection',
+          },
+          {
+            icon: 'handshake',
+            title: 'Strategic Partners',
+            need: 'Look for clear structure and easy collaboration.',
+            seeking: 'Structure & Efficiency',
+          },
+        ],
+      },
+      process: [
+        {
+          phase: '01',
+          title: 'Organising the information',
+          text: "I grouped GMA's content into clear blocks: who they are, what they do, why choose them, and who leads the firm. 'Who We Are' and 'What We Do' come first, so trust is built before services are listed.",
+          image: '/images/gma-who-we-are.jpg',
+          caption: 'Who We Are comes first, to build trust early.',
+        },
+        {
+          phase: '02',
+          title: 'Navigation by division',
+          text: 'The eight services are grouped under Consultancy and Legal in the Services menu, so visitors choose their area first and then the service, instead of scanning one long list.',
+        },
+        {
+          phase: '03',
+          title: 'A premium visual language',
+          text: 'Serif headlines, gold accents on deep navy, and one icon style used across every service and feature card. The look tells visitors this is a serious, established practice.',
+          image: '/images/gma-services.jpg',
+          caption: 'Eight services in two divisions, using one card design.',
+        },
+        {
+          phase: '04',
+          title: 'Repeated paths to action',
+          text: 'A consultation call to action appears throughout the page, so visitors can book whenever they are ready, not only at the bottom.',
+        },
+        {
+          phase: '05',
+          title: 'From Figma to a responsive site',
+          text: 'I built the design in React and Tailwind CSS on a 12-column grid, so it stays faithful to Figma and works on mobile, tablet and desktop.',
+        },
+      ],
+      solution: {
+        heading: 'A clear, premium home for the consultancy',
+        text: 'The finished site presents two divisions and eight services in a structure visitors can follow, with a look that matches the firm’s standing and booking always one click away.',
+        shots: [
+          {
+            image: '/images/gma-hero.jpg',
+            title: 'Homepage',
+            text: 'Navy, gold and serif type set a premium tone from the first screen.',
+          },
+          {
+            image: '/images/gma-why.jpg',
+            title: 'Why Choose GMA',
+            text: 'Six differentiators in a three-column grid that stacks on mobile.',
+          },
+        ],
+      },
+      outcome: {
+        highlights: [
+          'Services menu split by Consultancy and Legal division',
+          'Trust-first page structure',
+          'One consistent card and icon system',
+          'Consultation booking repeated through the page',
+        ],
+        reflection:
+          'This project showed me how much of design is organising information. Once the structure was right, the visual design had a clear job: make it feel credible.',
+      },
+    },
+  },
+
+  {
+    slug: 'afritech',
+    name: 'Afritech Sports',
+    client: 'Afritech Sports Technology & Innovation Group',
+    category: 'Website · Design & build',
+    problemShort:
+      'Sports technology is hard to explain. Athletes, coaches and governments each needed to see why it matters to them.',
+    image: '/images/afritech-hero.jpg',
+    liveUrl: 'https://www.afritechsports.com/',
+    year: '2025',
+    tint: 'bg-zinc-900',
+    caseStudy: {
+      tagline:
+        'Designing a bold company website that explains sports technology to athletes, coaches and governments across Africa, and turns interest into enquiries.',
+      facts: [
+        { label: 'Role', value: 'UI/UX Designer & Developer' },
+        { label: 'Client', value: 'Afritech Sports Technology & Innovation Group' },
+        { label: 'Tools', value: 'Figma, React, Tailwind CSS' },
+        { label: 'Status', value: 'Live · November 2025' },
+      ],
+      cover: '/images/afritech-hero.jpg',
+      problem: {
+        heading: 'Complex technology, non-technical visitors',
+        text: 'Afritech sells sports performance devices and advisory services in six African countries. Most visitors are not technical, and they range from individual athletes to sports ministries. The site had to explain the offer simply and get the right people to make contact.',
+        challenges: [
+          'Explain technical devices in terms of benefits, not specifications',
+          'Speak to audiences from single athletes to national federations',
+          'Turn interest into enquiries the team can act on',
+        ],
+      },
+      users: {
+        heading: 'Who the site speaks to',
+        cards: [
+          {
+            icon: 'activity',
+            title: 'Performance Athletes',
+            need: 'Want to see how a device will improve their training, without special setup.',
+            seeking: 'Results & Simplicity',
+          },
+          {
+            icon: 'clipboard',
+            title: 'Team Coaches',
+            need: 'Need to compare tools quickly and manage player load.',
+            seeking: 'Clarity & Comparison',
+          },
+          {
+            icon: 'landmark',
+            title: 'Federations & Ministries',
+            need: 'Look for a credible partner for data systems and policy.',
+            seeking: 'Trust & Expertise',
+          },
+        ],
+      },
+      process: [
+        {
+          phase: '01',
+          title: 'Wireframing a story, not a catalogue',
+          text: 'I mapped the page as a story: who Afritech is, its three pillars, the devices, where it works, its services, and finally the enquiry form. Each section answers the next question a visitor would have.',
+          image: '/images/afritech-solutions.jpg',
+          caption: 'The pillars and solutions introduce the offer before any product is shown.',
+        },
+        {
+          phase: '02',
+          title: 'Benefit-led device cards',
+          text: 'Every device gets an equal-weight card with three key benefits and a link to its official site. Visitors can compare devices without reading technical specifications.',
+          image: '/images/afritech-devices.jpg',
+          caption: 'Device cards that lead with benefits.',
+        },
+        {
+          phase: '03',
+          title: 'A bold sporty identity',
+          text: 'A dark theme, neon accents and a strong display typeface give the brand energy and set it apart from typical corporate tech sites.',
+        },
+        {
+          phase: '04',
+          title: 'An enquiry form that qualifies leads',
+          text: 'The form asks for country, devices of interest and service needed, so each enquiry reaches the team with what they need to respond.',
+          image: '/images/afritech-contact.jpg',
+          caption: 'A closing call to action and a form that captures what each lead needs.',
+        },
+      ],
+      solution: {
+        heading: 'A site built for action',
+        text: 'The finished site explains the offer simply, speaks to every audience, and leads visitors from the first screen to a booked strategy call.',
+        shots: [
+          {
+            image: '/images/afritech-hero.jpg',
+            title: 'Homepage',
+            text: 'Performance, data and African sport, introduced in one bold first screen.',
+          },
+        ],
+      },
+      outcome: {
+        highlights: [
+          'Device showcase that leads with benefits',
+          'Six-country footprint section',
+          'Lead-qualifying enquiry form',
+          'Insights articles section',
+        ],
+        reflection:
+          'Afritech taught me to design for understanding first. When visitors grasp what a product does for them, the call to action does its job.',
       },
     },
   },
 ]
 
-// Figma explorations shown on the Projects page.
-// image: a picture of the design (put it in public/images). Without one, a coloured placeholder shows.
-// Clicking a card opens the picture larger on the page.
+// Smaller design pieces shown on the Work page. Clicking a card opens the design larger.
 export type Exploration = {
   title: string
   type: string
-  image?: string
-  // Section snapshots shown one after another when the card is opened.
+  image: string
   gallery?: string[]
-  badge?: string
-  accent: string
 }
 
 export const explorations: Exploration[] = [
   {
-    title: 'Mchezaji Platform',
-    type: 'Grassroots sports platform connecting young athletes with scouts and teams.',
-    image: '/images/mchezaji.jpg',
-    gallery: [
-      '/images/mchezaji-design-01-hero.jpg',
-      '/images/mchezaji-design-02-sports.jpg',
-      '/images/mchezaji-design-03-level-up.jpg',
-      '/images/mchezaji-design-04-built-for-everyone.jpg',
-      '/images/mchezaji-design-05-analytics.jpg',
-      '/images/mchezaji-design-06-learn.jpg',
-      '/images/mchezaji-design-07-scouting.jpg',
-      '/images/mchezaji-design-08-team.jpg',
-      '/images/mchezaji-design-09-community.jpg',
-      '/images/mchezaji-design-10-footer.jpg',
-    ],
-    accent: 'from-sky-400 to-emerald-400',
+    title: 'Onboarding & Profile App',
+    type: 'Mobile app flow from onboarding to login to a user profile, with bold editorial typography.',
+    image: '/images/onboarding-app.jpg',
   },
   {
-    title: 'Pedni Honey',
-    type: 'Early Figma design for a honey e-commerce website',
+    title: 'Sign-up & Login Flow',
+    type: 'Mobile authentication flow: email-first entry, social sign-in, account creation and returning-user login.',
+    image: '/images/signup-flow.jpg',
+  },
+  {
+    title: 'Pedni Honey: First Exploration',
+    type: 'My first Figma design for Pedni Honey, before restructuring the store around its customers.',
     image: '/images/pedni-figma.jpg',
     gallery: [
       '/images/pedni-design-1-hero.jpg',
@@ -495,18 +565,5 @@ export const explorations: Exploration[] = [
       '/images/pedni-design-4-values.jpg',
       '/images/pedni-design-5-contact.jpg',
     ],
-    accent: 'from-amber-300 to-amber-500',
-  },
-  {
-    title: 'Onboarding & Profile App',
-    type: 'Mobile app flow from onboarding to login to a user profile, with bold editorial typography.',
-    image: '/images/onboarding-app.jpg',
-    accent: 'from-lime-300 to-emerald-400',
-  },
-  {
-    title: 'Sign-up & Login Flow',
-    type: 'Mobile authentication flow: email-first entry, social sign-in, account creation and returning-user login.',
-    image: '/images/signup-flow.jpg',
-    accent: 'from-emerald-400 to-zinc-800',
   },
 ]

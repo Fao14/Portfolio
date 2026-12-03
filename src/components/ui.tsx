@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link } from '../router'
 import { Icon } from './Icon'
 
@@ -91,5 +91,105 @@ export function BrowserFrame({
       </div>
       <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} className="block w-full" />
     </figure>
+  )
+}
+
+// Renders text where words wrapped in *stars* get the serif, pink highlight.
+export function Highlight({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*[^*]+\*)/).map((part, i) =>
+        part.startsWith('*') && part.endsWith('*') ? (
+          <em key={i} className="font-serif font-normal italic text-brand">
+            {part.slice(1, -1)}
+          </em>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  )
+}
+
+// A design screenshot in a soft frame. Tall Figma captures scroll inside the frame.
+export function ScreenFrame({
+  src,
+  alt,
+  caption,
+  tall = false,
+  eager = false,
+  className = '',
+}: {
+  src: string
+  alt: string
+  caption?: string
+  tall?: boolean
+  eager?: boolean
+  className?: string
+}) {
+  return (
+    <figure className={className}>
+      <div className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-xl shadow-ink/5 sm:p-3">
+        <div className={`overflow-hidden rounded-xl ${tall ? 'max-h-[560px] overflow-y-auto' : ''}`}>
+          <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} className="block w-full" />
+        </div>
+      </div>
+      {caption && <figcaption className="mt-3 text-sm leading-relaxed text-muted">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+// Opens one or more images in a full-screen pop-up.
+export function Lightbox({
+  title,
+  subtitle,
+  images,
+  onClose,
+}: {
+  title: string
+  subtitle?: string
+  images: string[]
+  onClose: () => void
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [onClose])
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm sm:p-10"
+      onClick={onClose}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-white text-ink shadow-lg hover:text-brand"
+        aria-label="Close"
+      >
+        <Icon name="close" className="size-5" />
+      </button>
+      <figure
+        className="max-h-full w-full max-w-5xl overflow-auto rounded-2xl bg-white shadow-2xl"
+        onClick={(ev) => ev.stopPropagation()}
+      >
+        <figcaption className="sticky top-0 z-10 border-b border-line bg-white/95 p-5 pr-14 backdrop-blur">
+          <p className="font-bold">{title}</p>
+          {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
+        </figcaption>
+        {images.map((src, i) => (
+          <img key={src} src={src} alt={`${title}, image ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} className="block w-full" />
+        ))}
+      </figure>
+    </div>
   )
 }

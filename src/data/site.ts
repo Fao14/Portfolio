@@ -6,7 +6,9 @@ export const site = {
   lastName: 'Ouma',
   role: 'UI/UX Designer & Developer',
   intro:
-    "I'm a UI/UX designer and developer based in Nairobi, and a Business Information Technology student at Co-operative University of Kenya. I design and build full-stack products end to end.",
+    "I'm a Nairobi-based designer and Business Information Technology student at Co-operative University of Kenya. I turn messy problems into clear, usable products, and I can build what I design.",
+  // Big statement at the top of the home page. Words inside *stars* are highlighted.
+  headline: 'I design products that make *sense* to the people using them.',
   location: 'Nairobi, Kenya',
   email: 'faithouma003@gmail.com',
   // Shown in the footer. Use the format you want visitors to see.
@@ -29,41 +31,51 @@ export const site = {
     { label: 'In tech since', value: '2023' },
   ],
 
-  footerBlurb: 'Websites and web apps, from design to deployment.',
+  footerBlurb: 'Product and web design, from the first question to a live product.',
 }
 
 export const skills = [
   {
-    icon: 'figma',
-    title: 'UI Design',
-    text: 'High-fidelity interfaces and interactive prototypes in Figma and Framer.',
+    icon: 'search',
+    title: 'UX Research & Strategy',
+    text: 'Understanding the business and its users, then writing user stories and mapping who needs what.',
   },
   {
-    icon: 'users',
-    title: 'UX Design',
-    text: 'User research, user stories, user flows and wireframes that shape what gets built.',
+    icon: 'layers',
+    title: 'Information Architecture',
+    text: 'Structuring content, user flows and navigation so people find what they came for.',
+  },
+  {
+    icon: 'figma',
+    title: 'UI & Visual Design',
+    text: 'High-fidelity interfaces, design systems and interactive prototypes in Figma and Framer.',
   },
   {
     icon: 'code',
-    title: 'Front-End Development',
-    text: 'React and TypeScript apps built from reusable components, with mobile-first Tailwind CSS layouts that work on every screen.',
-  },
-  {
-    icon: 'server',
-    title: 'APIs & Back-End',
-    text: 'REST APIs built with FastAPI and PostgreSQL.',
-  },
-  {
-    icon: 'card',
-    title: 'Payments',
-    text: "M-Pesa checkout integration with Safaricom's Daraja API.",
-  },
-  {
-    icon: 'rocket',
-    title: 'Deployment',
-    text: 'Git and GitHub workflows with automatic deploys on Vercel.',
+    title: 'Design to Code',
+    text: 'I build my own designs in React and Tailwind CSS, so the live product matches the Figma file.',
   },
 ] as const
+
+// The design process shown on the home page.
+export const processSteps = [
+  {
+    title: 'Understand',
+    text: 'What does the business need, and who are the people it serves? I start with the problem, not the screens.',
+  },
+  {
+    title: 'Structure',
+    text: 'User stories, flows and wireframes decide what goes where before any colour is chosen.',
+  },
+  {
+    title: 'Design',
+    text: 'High-fidelity screens and a consistent visual system in Figma, refined through feedback.',
+  },
+  {
+    title: 'Build & refine',
+    text: 'I take the design to a live, responsive product, and keep improving it after launch.',
+  },
+]
 
 export const experience = [
   {
@@ -81,6 +93,10 @@ export const experience = [
 ]
 
 export const coreSkills = [
+  'User research',
+  'User flows & wireframes',
+  'Figma & prototyping',
+  'Design systems',
   'React',
   'TypeScript',
   'JavaScript',
@@ -90,7 +106,6 @@ export const coreSkills = [
   'Node.js',
   'PostgreSQL',
   'M-Pesa Integration',
-  'UI/UX & Figma',
 ]
 
 // Certificates. `image` (optional) opens the certificate in a pop-up on the page.
@@ -104,7 +119,7 @@ export const certifications = [
   {
     title: 'Introduction to AI and LLMs',
     issuer: 'Ngao Labs × Cyberiad Labs',
-    date: 'In progress · November 2026',
+    date: 'November 2026',
   },
 ] as { title: string; issuer: string; date: string; image?: string }[]
 

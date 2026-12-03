@@ -4,8 +4,8 @@ import { Link, useRouter } from '../router'
 import { Icon } from './Icon'
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
+  { to: '/#work', label: 'Work' },
+  { to: '/#about', label: 'About' },
   { to: '#contact', label: 'Contact' },
 ]
 
@@ -34,7 +34,8 @@ export function Navbar() {
 
   useEffect(() => setOpen(false), [path])
 
-  const isActive = (to: string) => (to === '/' ? path === '/' : to !== '#contact' && path.startsWith(to))
+  // Work is highlighted on the Work page and on every case study.
+  const isActive = (to: string) => to === '/#work' && path.startsWith('/projects')
 
   return (
     <header
@@ -64,7 +65,7 @@ export function Navbar() {
             href={`mailto:${site.email}`}
             className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
           >
-            Hire Me
+            Let's talk
           </a>
         </div>
 
@@ -95,7 +96,7 @@ export function Navbar() {
             href={`mailto:${site.email}`}
             className="mt-2 block rounded-xl bg-brand px-4 py-3 text-center text-sm font-semibold text-white"
           >
-            Hire Me
+            Let's talk
           </a>
         </div>
       )}

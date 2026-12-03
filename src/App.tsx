@@ -14,7 +14,7 @@ function Page() {
 
   const match = clean.match(/^\/projects\/([\w-]+)$/)
   if (match) {
-    const project = projects.find((p) => p.slug === match[1] && p.caseStudy)
+    const project = projects.find((p) => p.slug === match[1])
     if (project) return <CaseStudy project={project} />
   }
   return <Home />
