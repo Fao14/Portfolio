@@ -2,17 +2,11 @@ import { site } from '../data/site'
 import { Container } from './ui'
 import { Icon } from './Icon'
 import { Logo } from './Navbar'
-import { useRouter } from '../router'
 
 export function Footer() {
-  // The home page ends with its own 'Let's talk' chapter, so the band is hidden there.
-  const { path } = useRouter()
-  const showBand = path !== '/'
-
   return (
     <footer id="contact" className="scroll-mt-16 bg-white">
       <Container className="py-16">
-        {showBand && (
         <div className="mb-14 flex flex-col items-start justify-between gap-6 rounded-3xl bg-ink px-8 py-10 text-white sm:px-12 md:flex-row md:items-center">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Have a product that needs designing?</h2>
@@ -28,7 +22,6 @@ export function Footer() {
             Say hello
           </a>
         </div>
-        )}
 
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
